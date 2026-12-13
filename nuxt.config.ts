@@ -1,0 +1,65 @@
+// nuxt.config.ts is the main configuration file. Nuxt reads it when it starts.
+// Unlike app.config.ts, changes here require restarting `pnpm dev`.
+// See https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  // Modules are plugins that add features. Nuxt auto-imports their components
+  // and composables (UButton, Motion, queryCollection, useClipboard...).
+  modules: [
+    '@nuxt/eslint', // linting rules
+    '@nuxt/content', // reads content/index.yml
+    '@nuxt/ui', // the U* component library and theme
+    '@vueuse/nuxt', // VueUse helpers such as useClipboard
+    'motion-v/nuxt' // the <Motion> animation component
+  ],
+
+  devtools: {
+    enabled: true // enables the Nuxt DevTools overlay in development
+  },
+
+  // Global CSS files. `~/` is a shortcut for the app/ directory in Nuxt 4.
+  css: ['~/assets/css/main.css'],
+
+  content: {
+    experimental: {
+      sqliteConnector: 'native'
+    }
+  },
+
+  mdc: {
+    highlight: {
+      noApiRoute: false
+    }
+  },
+
+  ui: {
+    eslint: {
+      // Improve linting of Tailwind classes inside :ui objects.
+      rules: {
+        'no-unknown-classes': 'error',
+        'no-conflicting-classes': 'error',
+        'no-palette-colors': 'error'
+      }
+    }
+  },
+
+  // Pins the Nuxt behaviour to a specific date so future upgrades don't
+  // silently change how the app works.
+  compatibilityDate: '2026-06-30',
+
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never', // no trailing comma after the last item
+        braceStyle: '1tbs' // opening brace on the same line
+      }
+    }
+  },
+
+  // Pre-render '/' at build time: the homepage is generated as static HTML,
+  // which is faster to load and better for search engines.
+  prerender: {
+    routes: [
+      '/'
+    ]
+  }
+})

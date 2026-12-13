@@ -1,0 +1,117 @@
+# ENGLISH VERSION (secondary language).
+# The French default lives in content/index.yml. Keep the same structure in both
+# files so the page layout looks identical whichever language is selected.
+
+# Tells the app this is the English document. Must stay exactly "en".
+locale: en
+
+# Text for browser tabs and social sharing previews.
+seo:
+  title: "Pixel Atlas"
+  description: "We design and build fast, modern websites and mobile apps for businesses and independent founders."
+
+title: "Your web project,\nin good hands."
+description: "Independent frontend and Spring Boot backend developers based in Morocco. We help startups and small businesses go from idea to launch with clean code and deadlines that hold."
+
+hero:
+  # The small pill/badge above the headline.
+  headline: "Available for new projects"
+  # Buttons under the headline. Replace the placeholders with your real email/portfolio.
+  links:
+    - label: "Let's talk about your project"
+      color: primary
+      size: xl
+      to: "mailto:pixel.4tlas@gmail.com"
+    - label: "See my work"
+      size: xl
+      color: neutral
+      variant: soft
+      to: "#features"
+
+# The fake terminal window. Each line is made of segments so one line
+# can use several colors. "style" must match a key in HeroTerminal.vue.
+terminal:
+  lines:
+    - segments:
+        - text: "$ "
+          style: prompt
+        - text: "git commit -m "
+          style: cmd
+        - text: "\"final delivery\""
+          style: flag
+    - segments:
+        - text: "→ Build finished in "
+          style: dim
+        - text: "340ms"
+          style: success
+    - segments:
+        - text: "✓ Site live at "
+          style: success
+        - text: "https://your-project.com"
+          style: url
+
+# Tiny logo row. No clients yet? Showing the tools you work with is just as
+# useful and stays honest. Keep only the ones you actually know well.
+logos:
+  title: "Tools we work with"
+  items:
+    - i-simple-icons-vuedotjs
+    - i-simple-icons-tailwindcss
+    - i-simple-icons-nuxt
+    - i-simple-icons-flutter
+    - i-simple-icons-springboot
+    - i-simple-icons-postgresql
+
+# The "Features" grid. Add as many items as you like — the grid reflows automatically.
+features:
+  headline: "What we do"
+  title: "Support from start to finish"
+  description: "From the first call to going live, we handle the technical side — you stay in control."
+  items:
+    - icon: i-lucide-code
+      title: "Web development"
+      description: "Landing pages, online shops and custom apps built with Nuxt and Vue."
+    - icon: i-lucide-palette
+      title: "Design & UI"
+      description: "Clear, responsive and accessible interfaces that match your brand."
+    - icon: i-lucide-gauge
+      title: "Performance"
+      description: "Fast loading, SEO best practices and healthy Core Web Vitals."
+    - icon: i-lucide-lightbulb
+      title: "Technical advice"
+      description: "Audits, architecture and tech choices that fit your budget."
+    - icon: i-lucide-wrench
+      title: "Maintenance"
+      description: "Updates, bug fixes and improvements after launch."
+    - icon: i-lucide-rocket
+      title: "Fast delivery"
+      description: "Short iterations and one point of contact from start to finish."
+
+# The "Metrics" grid.
+metrics:
+  headline: "By the numbers"
+  title: "Our Approach"
+  description: "A few concrete markers of how we work."
+  items:
+    - value: "8 years"
+      label: "of experience"
+      class: "text-success"
+    - value: "50+"
+      label: "projects shipped"
+      class: "text-primary"
+    - value: "48 h"
+      label: "to reply to you"
+      class: "text-info"
+    - value: "100%"
+      label: "happy clients"
+      class: "text-warning"
+
+# Final call-to-action block at the bottom of the page.
+cta:
+  title: "Let's work\ntogether?"
+  description: "Tell us about your project in a few lines. You'll hear back within 48 hours with a first estimate."
+  command: "pixel.4tlas@gmail.com"
+  links:
+    - label: "Send me an email"
+      color: primary
+      to: "mailto:pixel.4tlas@gmail.com"
