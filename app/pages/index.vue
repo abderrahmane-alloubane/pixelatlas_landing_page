@@ -41,7 +41,18 @@ useSeoMeta({
   title,
   ogTitle: title,
   description,
-  ogDescription: description
+  ogDescription: description,
+  ogType: 'website',
+  ogUrl: 'https://pixelatlas.online/',
+  ogSiteName: 'Pixel Atlas',
+  // public/og-image.png is the existing 1200x300 horizontal logo for now.
+  // A proper 1200x630 card can replace that single file later — no code
+  // change needed, only ogImageHeight would change.
+  ogImage: 'https://pixelatlas.online/og-image.png',
+  ogImageWidth: 1200,
+  ogImageHeight: 300,
+  ogImageAlt: title,
+  twitterImage: 'https://pixelatlas.online/og-image.png'
 })
 
 // computed() = a value that recalculates automatically when its inputs change.

@@ -8,7 +8,7 @@ locale: fr
 
 # Text for browser tabs and social sharing previews (not visible on the page).
 seo:
-  title: "Pixel Atlas"
+  title: "Pixel Atlas — Développement web et applications au Maroc"
   description: "Nous concevons et développons des sites web et applications mobiles rapides et modernes pour les entreprises et les indépendants."
 
 title: "Votre projet web,\nentre de bonnes mains."

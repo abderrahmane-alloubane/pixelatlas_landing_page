@@ -9,7 +9,9 @@ export default defineNuxtConfig({
     '@nuxt/content', // reads content/index.yml
     '@nuxt/ui', // the U* component library and theme
     '@vueuse/nuxt', // VueUse helpers such as useClipboard
-    'motion-v/nuxt' // the <Motion> animation component
+    'motion-v/nuxt', // the <Motion> animation component
+    '@nuxtjs/sitemap', // generates /sitemap.xml at build time
+    '@nuxtjs/robots' // generates /robots.txt (and links the sitemap in it)
   ],
 
   devtools: {
@@ -18,6 +20,13 @@ export default defineNuxtConfig({
 
   // Global CSS files. `~/` is a shortcut for the app/ directory in Nuxt 4.
   css: ['~/assets/css/main.css'],
+
+  // Canonical production URL. The sitemap/robots modules need this to build
+  // absolute URLs — without it, pre-rendering the sitemap fails.
+  site: {
+    url: 'https://pixelatlas.online',
+    name: 'Pixel Atlas'
+  },
 
   content: {
     experimental: {
@@ -63,10 +72,20 @@ export default defineNuxtConfig({
   },
 
   // Pre-render '/' at build time: the homepage is generated as static HTML,
-  // which is faster to load and better for search engines.
+  // which is faster to load and better for search engines. '/robots.txt' is
+  // pre-rendered for the same reason as the sitemap above: static hosting.
   prerender: {
     routes: [
-      '/'
+      '/',
+      '/robots.txt'
     ]
+  },
+
+  // zeroRuntime generates /sitemap.xml as a static file during the build and
+  // adds it to the prerender routes automatically. This matters because the
+  // site is hosted as static files by nginx — there is no Node server at
+  // runtime to generate the sitemap on request.
+  sitemap: {
+    zeroRuntime: true
   }
 })
