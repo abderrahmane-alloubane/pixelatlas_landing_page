@@ -46,6 +46,13 @@ export default defineNuxtConfig({
   // silently change how the app works.
   compatibilityDate: '2026-06-30',
 
+  // Build a fully static site. The homepage is prerendered (see `prerender`
+  // below) and all content is baked into the HTML/payload, so the output in
+  // .output/public can be served directly by nginx — no Node server needed.
+  nitro: {
+    preset: 'static'
+  },
+
   eslint: {
     config: {
       stylistic: {
