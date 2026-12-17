@@ -51,7 +51,6 @@ useHead({
         'description': 'Nous concevons et développons des sites web et applications mobiles rapides et modernes pour les entreprises et les indépendants.'
       })
     }
-    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
   ],
   htmlAttrs: {
     lang: computed(() => language.value)
