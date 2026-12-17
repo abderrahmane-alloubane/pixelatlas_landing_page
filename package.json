@@ -16,6 +16,8 @@
     "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/mdc": "0.23.4",
+    "@nuxtjs/robots": "^7.3.1",
+    "@nuxtjs/sitemap": "^9.4.1",
     "@vueuse/nuxt": "^14.4.0",
     "motion-v": "^2.13.0",
     "nuxt": "^4.7.1",

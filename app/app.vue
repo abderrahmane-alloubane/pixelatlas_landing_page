@@ -25,10 +25,32 @@ const color = computed(() => colorMode.value === 'dark' ? '#0e1826' : 'white')
 useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    { key: 'theme-color', name: 'theme-color', content: color }
+    { key: 'theme-color', name: 'theme-color', content: color },
+    // Explicitly allow indexing. (Absence would also mean "index", but
+    // stating it makes the intent clear to crawlers such as Bingbot.)
+    { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    // The site has a single URL on the apex domain (www redirects to it in
+    // nginx, and the FR/EN toggle does not change the URL), so the canonical
+    // is always the homepage.
+    { rel: 'canonical', href: 'https://pixelatlas.online/' },
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
+  ],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ProfessionalService',
+        'name': 'Pixel Atlas',
+        'url': 'https://pixelatlas.online/',
+        'logo': 'https://pixelatlas.online/og-image.png',
+        'image': 'https://pixelatlas.online/og-image.png',
+        'areaServed': 'Worldwide',
+        'description': 'Nous concevons et développons des sites web et applications mobiles rapides et modernes pour les entreprises et les indépendants.'
+      })
+    }
   ],
   htmlAttrs: {
     lang: computed(() => language.value)
