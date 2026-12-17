@@ -36,3 +36,18 @@ Preview a production build locally:
 ```bash
 pnpm preview
 ```
+
+## Deployment
+
+The site is fully prerendered, so it is served as plain static files by nginx at
+`https://pixelatlas.online` from `/var/www/landing-page` — no Node process needed.
+
+To publish changes:
+
+```bash
+npm run deploy
+```
+
+This builds the site and syncs `.output/public/` into `/var/www/landing-page/`.
+nginx is configured in `/etc/nginx/sites-available/pixelatlas.online` to cache the
+hashed `/_nuxt/` assets for a year and revalidate `/_payload.json`.

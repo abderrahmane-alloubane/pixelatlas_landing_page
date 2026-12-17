@@ -21,8 +21,8 @@ hero:
     - label: "Let's talk about your project"
       color: primary
       size: xl
-      to: "mailto:pixel.4tlas@gmail.com"
-    - label: "See my work"
+      to: "mailto:contact@pixelatlas.online"
+    - label: "See our work"
       size: xl
       color: neutral
       variant: soft
@@ -99,7 +99,7 @@ metrics:
     - value: "50+"
       label: "projects shipped"
       class: "text-primary"
-    - value: "48 h"
+    - value: "12 h"
       label: "to reply to you"
       class: "text-info"
     - value: "100%"
@@ -110,8 +110,8 @@ metrics:
 cta:
   title: "Let's work\ntogether?"
   description: "Tell us about your project in a few lines. You'll hear back within 48 hours with a first estimate."
-  command: "pixel.4tlas@gmail.com"
+  command: "contact@pixelatlas.online"
   links:
-    - label: "Send me an email"
+    - label: "Send us an email"
       color: primary
-      to: "mailto:pixel.4tlas@gmail.com"
+      to: "mailto:contact@pixelatlas.online"
